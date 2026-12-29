@@ -108,3 +108,8 @@ Track 09 оставляет место для тебя рядом с восем�
 **NotBad HALO · [teutonick.github.io/NotBad-Halo-Music](https://teutonick.github.io/NotBad-Halo-Music/)**
 
 </div>
+
+
+## HALO Engine
+
+Команда `node scripts/build-engine.mjs` создаёт автономный пакет процедурного звучания AMBIENT и WATER в `artifacts/halo-engine`. Для сайта сборка не нужна.

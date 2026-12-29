@@ -10,14 +10,14 @@
     const safeBpm = Math.max(30, Math.min(200, Number(bpm) || 72));
     return (60 / safeBpm) * mult;
   }
-  function create(ctx, tracks,volume=50,sampleBank={},mix={low:0,mid:0,high:0,width:35},tempo=72) {
+  function create(ctx, tracks,volume=50,sampleBank={},mix={low:0,mid:0,high:0,width:35},tempo=72,destination=ctx.destination) {
     const master = ctx.createGain(), program = ctx.createGain(), compressor = ctx.createDynamicsCompressor();
     master.gain.value = Math.max(0,Math.min(100,volume))/100;
     // Peak protection, not a continuously pumping full-band compressor.
     compressor.threshold.value = -1; compressor.knee.value = 0;
     compressor.ratio.value = 20; compressor.attack.value = .002; compressor.release.value = .08;
     const eq=['lowshelf','peaking','highshelf'].map((type,i)=>{const n=ctx.createBiquadFilter();n.type=type;n.frequency.value=[120,1000,6000][i];n.Q.value=.7;return n}),headroom=ctx.createGain();
-    program.connect(master);master.connect(headroom);headroom.connect(eq[0]);eq[0].connect(eq[1]);eq[1].connect(eq[2]);eq[2].connect(compressor);compressor.connect(ctx.destination);
+    program.connect(master);master.connect(headroom);headroom.connect(eq[0]);eq[0].connect(eq[1]);eq[1].connect(eq[2]);eq[2].connect(compressor);compressor.connect(destination);
     const reverb = ctx.createConvolver(), wet = ctx.createGain();
     wet.gain.value = .20;
     if (ctx.createBiquadFilter) {
@@ -268,7 +268,16 @@
         if (!pitches.length) cleanup();
       }
     }
-    return { ctx, master, program, compressor, trackGains, setCoreMuted, eq,headroom,panners,setMix, update, play, voices,setSamples(value){sampleBank=value},setTempo,delayTaps,delaySends,chorusSends,reverbSends:sends,reverb,chorusIn };
+    function dispose(){
+      for(const lfo of chorusLfos) lfo.stop()
+      for(const tap of Object.values(delayTaps||{})) tap.disconnect()
+      for(const group of voices){
+        for(const voice of group) if(voice.end>ctx.currentTime) voice.release(ctx.currentTime)
+        group.clear()
+      }
+      compressor.disconnect()
+    }
+    return { dispose, ctx, master, program, compressor, trackGains, setCoreMuted, eq,headroom,panners,setMix, update, play, voices,setSamples(value){sampleBank=value},setTempo,delayTaps,delaySends,chorusSends,reverbSends:sends,reverb,chorusIn };
   }
   const api = { create };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

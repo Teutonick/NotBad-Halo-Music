@@ -1018,3 +1018,8 @@ Normalization is File Bridge only; WebMCP and core musical validation retain the
 Consolidated duplicated instructions and role sound indexes across five context files; removed the derived score from state export. Preserved musical recommendations, all sounds/roles, operation validation and approval flow. Context-only schema updates: instruments 3, project-state 2; refresh exported folders with Update Files.
 
 Context schema versions after consolidation: capabilities 2, instruments 3, music-rules 2, project-state 2; request schemaVersion remains 1.
+
+
+## HALO Engine · 2026-12-29
+
+HALO Engine 1.0.0 (API 1) embeds the eight-slot AMBIENT/WATER procedural generators with a host audio output. Run `node scripts/build-engine.mjs` to produce `artifacts/halo-engine`. The standalone site needs no build. No new Agent operations, recordings or project fields.

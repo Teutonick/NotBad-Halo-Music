@@ -853,3 +853,8 @@ Idle scans do not re-notify UI subscribers or clone unchanged pending scores.
 
 
 2026-10-18: The collapsed workspace toggle now displays an upward arrow; expanded mode retains the minimize line. A localized Report a bug link to the repository’s `/issues/new` form appears immediately left of Reset workspace, opening a separate tab with noopener/noreferrer. No issue is submitted automatically; no engine or Agent API operations changed.
+
+
+## HALO Engine · 2026-12-29
+
+HALO Engine 1.0.0 (API 1) embeds the eight-slot AMBIENT/WATER procedural generators with a host audio output. Run `node scripts/build-engine.mjs` to produce `artifacts/halo-engine`. The standalone site needs no build. No new Agent operations, recordings or project fields.

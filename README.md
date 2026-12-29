@@ -108,3 +108,8 @@ Your session stays in this browser; project files let you carry the arrangement 
 **NotBad HALO · [teutonick.github.io/NotBad-Halo-Music](https://teutonick.github.io/NotBad-Halo-Music/)**
 
 </div>
+
+
+## HALO Engine · 2026-12-29
+
+HALO Engine 1.0.0 (API 1) embeds the eight-slot AMBIENT/WATER procedural generators with a host audio output. Run `node scripts/build-engine.mjs` to produce `artifacts/halo-engine`. The standalone site needs no build. No new Agent operations, recordings or project fields.
